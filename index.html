@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ROKA Agency</title>
+    <title>روكا Recharge |روكا</title>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -1345,6 +1345,27 @@
     </div>
 </div>
 
+<!-- Edit WhatsApp Modal (Admin) -->
+<div id="editWhatsappModalOverlay" class="edit-balance-modal-overlay">
+    <div class="edit-balance-modal-box">
+        <h3>📱 تعديل رقم واتساب</h3>
+        <div class="user-info" id="editWhatsappModalUserInfo"></div>
+        <div class="current-balance" style="border-color: var(--success-color);">
+            <div class="label">الرقم الحالي</div>
+            <div class="value" id="editWhatsappModalCurrent" style="color: var(--success-color); font-size: 22px;">—</div>
+        </div>
+        <div class="form-group">
+            <label>📱 رقم واتساب الجديد (مع كود الدولة)</label>
+            <input type="text" id="editWhatsappNewNumber" placeholder="مثال: 201200087007">
+            <p style="color: var(--text-secondary); font-size: 11px; margin-top: 4px;">💡 اكتب الرقم بدون + أو مسافات</p>
+        </div>
+        <div class="confirm-buttons">
+            <button class="btn-cancel" onclick="closeEditWhatsappModal()">إلغاء</button>
+            <button class="btn-success" onclick="confirmEditWhatsapp()">✅ حفظ</button>
+        </div>
+    </div>
+</div>
+
 <div id="notifBell" class="notif-bell" onclick="toggleNotifications()">
     <span class="bell-icon">🔔</span>
     <span>الإشعارات</span>
@@ -1372,7 +1393,7 @@
         <div class="login-menu-header">
             <div class="login-menu-close" onclick="toggleLoginMenu()">✕</div>
             <div style="font-size: 50px; margin-bottom: 5px; filter: drop-shadow(0 0 15px rgba(255,215,0,0.4));">👑</div>
-            <h3 style="color: var(--primary-color); font-size: 20px; margin: 0;">روكا</h3>
+            <h3 style="color: var(--primary-color); font-size: 20px; margin: 0;">وكالة روكا</h3>
         </div>
         <div class="login-menu-item" onclick="showStaffLoginFromMenu()">
             <span class="menu-item-icon">💎</span>
@@ -1384,12 +1405,12 @@
         <div class="login-menu-item" onclick="showAdminLoginFromMenu()">
             <span class="menu-item-icon">👑</span>
             <div class="menu-item-text">
-                <div class="menu-item-title">روكا  وكالة شحن موثوقة</div>
+                <div class="menu-item-title">وكالة روكا  للثقه عنوان</div>
             </div>
         </div>
         <div class="login-menu-footer">
             <div style="font-size: 24px; margin-bottom: 5px;">👨‍💻</div>
-            <p style="color: var(--primary-color); font-size: 12px; font-weight: 700; font-style: italic; margin: 0;">Powered by karem</p>
+            <p style="color: var(--primary-color); font-size: 12px; font-weight: 700; font-style: italic; margin: 0;">Designed & Developed by Kareem</p>
             <p style="color: var(--text-secondary); font-size: 10px; margin: 3px 0 0 0;">تقنية احترافية تدير أعمالك بكفاءة وسرعة وثقة 👑</p>
         </div>
     </div>
@@ -1491,10 +1512,10 @@
         }
 </style>
 
-        <h2 class="login-title">روكا للشحن</h2>
+        <h2 class="login-title">وكالة روكا للشحن</h2>
 
         <p class="login-subtitle">
-            اطلب شحنتك الآن، واترك الباقي علينا.<br>
+            اطلب شحنتك الآن، واترك الباقي روكانا.<br>
             سرعة في التنفيذ، دقة في المتابعة، وثقة في كل شحنة.
         </p>
 
@@ -1525,7 +1546,7 @@
         <!-- Footer -->
         <div class="login-footer">
             <div class="footer-icon">👨‍💻</div>
-            <p class="footer-dev">Powered by karem</p>
+            <p class="footer-dev">Designed & Developed by Kareem</p>
             <p class="footer-tag">تقنية احترافية تدير أعمالك بكفاءة وسرعة وثقة 👑</p>
         </div>
     </div><!-- STAFF LOGIN PAGE -->
@@ -1571,7 +1592,7 @@
 
 <!-- STAFF DASHBOARD -->
     <div id="dashboardPage" class="form-page">
-        <h2>لوحة العمليات الشحن [ROKA Agency]</h2>
+        <h2>لوحة العمليات الشحن [روكا Recharge Agency]</h2>
         <div id="staffBadge" class="badge"></div>
 
         <!-- Staff Balance Display -->
@@ -1649,7 +1670,7 @@
 
 <div class="balance-display">
             <div class="balance-icon">💎</div>
-            <div class="balance-label">الرصيد المتاح</div>
+            <div class="balance-label">الرصيد المتاح (للعرض فقط)</div>
             <div class="balance-value" id="userBalanceValue">0.00</div>
             <div class="balance-currency">دولار أمريكي</div>
         </div>
@@ -1682,9 +1703,9 @@
         </div>
 
         <div id="insufficientBalance" class="insufficient-balance">
-            <div class="warning-icon">⚠️</div>
-            <div class="warning-text">الرصيد غير كافٍ!</div>
-            <div class="warning-sub">الرصيد المتاح أقل من المبلغ المطلوب. يرجى التواصل مع الإدارة لإضافة رصيد.</div>
+            <div class="warning-icon">ℹ️</div>
+            <div class="warning-text">تنبيه</div>
+            <div class="warning-sub">الرصيد للعرض فقط. المبلغ سيضاف للمديونية عند الموافقة.</div>
         </div>
 
         <div class="user-request-form">
@@ -1706,6 +1727,7 @@
                     <input type="number" id="userChargeAmount" required placeholder="0.00" min="1" oninput="checkBalance()">
                 </div>
                 <button type="submit" id="submitRequestBtn">🚀 إرسال الطلب</button>
+            <p style="color: var(--text-secondary); font-size: 11px; margin-top: 8px; text-align: center;">💡 الرصيد للعرض فقط - المبلغ سيضاف للمديونية</p>
             </form>
         </div>
         <div class="box-light">
@@ -1750,7 +1772,7 @@
             </div>
             <input type="text" id="adminSearchInput" placeholder="🔍 بحث بالاسم أو ID..." onkeyup="filterAdminTable()">
             <div class="table-wrapper"><table class="admin-table">
-                <thead><tr><th>الاسم</th><th>ID</th><th>الفئة</th><th>المديونية</th><th>إجراء</th></tr></thead>
+                <thead><tr><th>الاسم</th><th>ID</th><th>📱 واتساب</th><th>الفئة</th><th>المديونية</th><th>إجراء</th></tr></thead>
                 <tbody id="adminClientsTableBody"></tbody>
             </table></div>
             </div>
@@ -1909,6 +1931,11 @@
                 <div class="form-group"><label>الاسم الكامل</label><input type="text" id="newUserAccName" required placeholder="اسم المستخدم"></div>
                 <div class="form-group"><label>الـ ID الثابت</label><input type="text" id="newUserAccId" required placeholder="الـ ID الخاص بالمستخدم"></div>
                 <div class="form-group"><label>الباسورد</label><input type="text" id="newUserAccPass" required placeholder="باسورد المستخدم"></div>
+                <div class="form-group">
+                    <label>📱 رقم واتساب (مع كود الدولة)</label>
+                    <input type="text" id="newUserAccWhatsapp" placeholder="مثال: 201200087007">
+                    <p style="color: var(--text-secondary); font-size: 11px; margin-top: 4px;">💡 اكتب الرقم بدون + أو مسافات</p>
+                </div>
                 <button type="submit" style="background: linear-gradient(135deg, var(--warning-color), #ff5500) !important; color: #fff;">🚀 إنشاء حساب المستخدم</button>
             </form>
             </div>
@@ -1923,7 +1950,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:15px;">
             <button class="btn-danger" style="padding:8px 14px;font-size:12px;width:auto;" onclick="clearAllUserTransactions()">🗑️ تصفير سجل المستخدمين</button>
         </div>
-        <div class="table-wrapper"><table class="admin-table"><thead><tr><th>الاسم</th><th>ID</th><th>الباسورد</th><th>الرصيد</th><th>المديونية</th><th>إجراء</th></tr></thead><tbody id="userAccountsTableBody"></tbody></table></div>
+        <div class="table-wrapper"><table class="admin-table"><thead><tr><th>الاسم</th><th>ID</th><th>الباسورد</th><th>📱 واتساب</th><th>الرصيد</th><th>المديونية</th><th>إجراء</th></tr></thead><tbody id="userAccountsTableBody"></tbody></table></div>
             </div>
         </div>
 
@@ -2007,6 +2034,11 @@
             <form id="addClientForm" onsubmit="handleSaveClient(event)">
                 <div class="form-group"><label>الاسم الكامل</label><input type="text" id="newClientName" required></div>
                 <div class="form-group"><label>الـ ID الثابت</label><input type="text" id="newClientId" required></div>
+            <div class="form-group">
+                <label>📱 رقم واتساب (مع كود الدولة)</label>
+                <input type="text" id="newClientWhatsapp" placeholder="مثال: 201200087007">
+                <p style="color: var(--text-secondary); font-size: 11px; margin-top: 4px;">💡 اكتب الرقم بدون + أو مسافات. مثال: 201200087007</p>
+            </div>
                 <button type="submit" style="background: linear-gradient(135deg, var(--success-color), #00994d) !important; color: #fff;">اعتماد العميل</button>
                 <button type="button" class="btn-secondary" onclick="backToDashboard()">إلغاء</button>
             </form>
@@ -2015,15 +2047,15 @@
 </div>
 <script>
     const firebaseConfig = {
-        apiKey: "AIzaSyAOipkWLpxe5RmMBKlSzc8rGrZhpoWEOM0",
-        authDomain: "agency-fb67c.firebaseapp.com",
-        databaseURL: "https://agency-fb67c-default-rtdb.firebaseio.com",
-        projectId: "agency-fb67c",
-        storageBucket: "agency-fb67c.firebasestorage.app",
-        messagingSenderId: "819798035450",
-        appId: "1:819798035450:web:984cf0155e1f8dde5a7243",
-        measurementId: "G-1K777XFS8P"
-    };
+    apiKey: "AIzaSyAOipkWLpxe5RmMBKlSzc8rGrZhpoWEOM0",
+    authDomain: "agency-fb67c.firebaseapp.com",
+    databaseURL: "https://agency-fb67c-default-rtdb.firebaseio.com",
+    projectId: "agency-fb67c",
+    storageBucket: "agency-fb67c.firebasestorage.app",
+    messagingSenderId: "819798035450",
+    appId: "1:819798035450:web:984cf0155e1f8dde5a7243",
+    measurementId: "G-1K777XFS8P"
+};
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
@@ -2366,11 +2398,99 @@
     }
 
     // ==================== TRANSACTION CODE GENERATOR ====================
-    function generateTxnCode() {
+    
+// ==================== EDIT WHATSAPP (ADMIN) ====================
+let currentEditWhatsappTarget = null;
+
+function openEditWhatsappModal(userKey, userName, currentWhatsapp) {
+    currentEditWhatsappTarget = userKey;
+    const overlay = document.getElementById('editWhatsappModalOverlay');
+    const userInfo = document.getElementById('editWhatsappModalUserInfo');
+    const currentEl = document.getElementById('editWhatsappModalCurrent');
+    if (overlay && userInfo && currentEl) {
+        userInfo.innerText = 'المستخدم: ' + userName;
+        currentEl.innerText = currentWhatsapp || '— غير مسجل —';
+        document.getElementById('editWhatsappNewNumber').value = currentWhatsapp || '';
+        overlay.style.display = 'flex';
+    }
+}
+
+function closeEditWhatsappModal() {
+    currentEditWhatsappTarget = null;
+    document.getElementById('editWhatsappModalOverlay').style.display = 'none';
+}
+
+function confirmEditWhatsapp() {
+    if (!currentEditWhatsappTarget) { closeEditWhatsappModal(); return; }
+    const newWhatsapp = document.getElementById('editWhatsappNewNumber').value.trim();
+
+    // Also update the linked client if exists
+    db.ref('user_accounts/' + currentEditWhatsappTarget).once('value').then(snap => {
+        const userData = snap.val() || {};
+        const userId = userData.id;
+
+        const promises = [];
+        // Update user account
+        promises.push(db.ref('user_accounts/' + currentEditWhatsappTarget).update({ whatsapp: newWhatsapp }));
+
+        // Update linked client
+        const client = clientsDatabase.find(c => c.id === userId);
+        if (client && client._key) {
+            promises.push(db.ref('clients/' + client._key).update({ whatsapp: newWhatsapp }));
+        }
+
+        return Promise.all(promises);
+    }).then(() => {
+        showToast('✅ تم تحديث رقم واتساب بنجاح!');
+        closeEditWhatsappModal();
+    }).catch(err => { alert('❌ خطأ: ' + err.message); });
+}
+
+function generateTxnCode() {
         const now = new Date();
         const dateStr = now.getFullYear().toString() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
         const randomStr = Math.random().toString(36).substring(2, 6).toUpperCase();
         return 'TXN-' + dateStr + '-' + randomStr;
+    }
+
+    // ==================== WHATSAPP NOTIFICATION ====================
+    function sendWhatsAppNotification(phone, clientName, amount, balance, debt) {
+        if (!phone) {
+            alert("❌ العميل ليس لديه رقم واتساب مسجل!");
+            return;
+        }
+        let cleanPhone = phone.toString().replace(/\D/g, '');
+        if (cleanPhone.startsWith('00')) cleanPhone = cleanPhone.substring(2);
+        if (cleanPhone.startsWith('+')) cleanPhone = cleanPhone.substring(1);
+
+        const now = new Date().toLocaleString('ar-EG');
+        const message = 
+            "✅ تم الشحن بنجاح!\n\n" +
+            "👤 العميل: " + clientName + "\n" +
+            "💰 المبلغ: " + parseFloat(amount).toFixed(2) + " $\n" +
+            "💎 الرصيد: " + parseFloat(balance).toFixed(2) + " $\n" +
+            "💳 المديونية: " + parseFloat(debt).toFixed(2) + " $\n\n" +
+            "🙏 شكراً لثقتكم بـ وكالة روكا 👑\n" +
+            "⏰ " + now;
+
+        const waLink = "https://api.whatsapp.com/send?phone=" + cleanPhone + "&text=" + encodeURIComponent(message);
+        window.open(waLink, '_blank');
+        showToast("📱 تم فتح واتساب مع رسالة جاهزة!");
+    }
+
+    function sendWhatsAppFromLog(clientId, amount) {
+        const client = clientsDatabase.find(c => c.id === clientId);
+        const userAcc = userAccounts.find(u => u.id === clientId);
+
+        // Get name and whatsapp from either client or user account
+        const name = client ? client.name : (userAcc ? userAcc.name : '');
+        const phone = client && client.whatsapp ? client.whatsapp : (userAcc && userAcc.whatsapp ? userAcc.whatsapp : '');
+        const debt = userAcc ? (userAcc.debt || 0) : (client ? (client.debt || 0) : 0);
+        const balance = userAcc ? (userAcc.balance || 0) : 0;
+
+        if (!name) { alert("❌ العميل غير موجود!"); return; }
+
+        sendWhatsAppNotification(phone, name, amount, balance, debt);
     }
 
     // ==================== USER TRANSACTION HISTORY ====================
@@ -2407,7 +2527,7 @@
         if (!table) { alert('لا توجد بيانات للتحميل!'); return; }
         let reportHtml = '<div id="pdf-report" style="width:210mm;padding:15mm;background:#ffffff;direction:rtl;font-family:Arial,sans-serif;color:#000;box-sizing:border-box;">';
         reportHtml += '<div style="text-align:center;margin-bottom:15px;">';
-        reportHtml += '<h2 style="color:#cc0000;margin:0;font-size:22px;">ROKA Agency</h2>';
+        reportHtml += '<h2 style="color:#cc0000;margin:0;font-size:22px;">روكا Recharge Agency</h2>';
         reportHtml += '<h3 style="color:#333;margin:5px 0;font-size:16px;">فاتورة معاملات الرصيد</h3>';
         reportHtml += '<p style="color:#666;font-size:12px;margin:5px 0;">' + headerText + '</p>';
         reportHtml += '<p style="color:#666;font-size:12px;margin:5px 0;">تاريخ الفاتورة: ' + new Date().toLocaleDateString('en-US') + '</p>';
@@ -2493,7 +2613,7 @@
         if (!table) { alert('لا توجد بيانات للتحميل!'); return; }
         let reportHtml = '<div id="pdf-report" style="width:210mm;padding:15mm;background:#ffffff;direction:rtl;font-family:Arial,sans-serif;color:#000;box-sizing:border-box;">';
         reportHtml += '<div style="text-align:center;margin-bottom:15px;">';
-        reportHtml += '<h2 style="color:#cc0000;margin:0;font-size:22px;">ROKA Agency</h2>';
+        reportHtml += '<h2 style="color:#cc0000;margin:0;font-size:22px;">روكا Recharge Agency</h2>';
         reportHtml += '<h3 style="color:#333;margin:5px 0;font-size:16px;">فاتورة معاملات الرصيد المشترك</h3>';
         reportHtml += '<p style="color:#666;font-size:12px;margin:5px 0;">' + headerText + '</p>';
         reportHtml += '<p style="color:#666;font-size:12px;margin:5px 0;">تاريخ الفاتورة: ' + new Date().toLocaleDateString('en-US') + '</p>';
@@ -2562,15 +2682,9 @@
     }
 
     function checkBalance() {
-        if (!currentLoggedUser) return;
-        const amount = parseFloat(document.getElementById('userChargeAmount').value) || 0;
-        const balance = currentLoggedUser.balance || 0;
+        // الرصيد ثابت للعرض فقط - لا يتم التحقق من كفايته
         const warningDiv = document.getElementById('insufficientBalance');
-        if (amount > 0 && amount > balance) {
-            if (warningDiv) warningDiv.classList.add('active');
-        } else {
-            if (warningDiv) warningDiv.classList.remove('active');
-        }
+        if (warningDiv) warningDiv.classList.remove('active');
     }
 
     // ==================== TELEGRAM ====================
@@ -2683,7 +2797,8 @@
         clientsDatabase = [];
         snapshot.forEach(child => {
             let cl = child.val(); cl._key = child.key; clientsDatabase.push(cl);
-            tbody.innerHTML += '<tr><td>' + cl.name + '</td><td>' + cl.id + '</td><td>' + (cl.type || 'وكيل') + '</td><td>' + (cl.debt || 0) + '$</td>' +
+            const waLink = cl.whatsapp ? '<a href="https://api.whatsapp.com/send?phone=' + cl.whatsapp + '" target="_blank" style="color:var(--success-color);font-weight:700;">' + cl.whatsapp + '</a>' : '—';
+            tbody.innerHTML += '<tr><td>' + cl.name + '</td><td>' + cl.id + '</td><td>' + waLink + '</td><td>' + (cl.type || 'وكيل') + '</td><td>' + (cl.debt || 0) + '$</td>' +
             '<td><button class="btn-danger" style="padding:5px;background:var(--accent-blue);" onclick="settleDebt(&quot;' + child.key + '&quot;,&quot;' + cl.name + '&quot;)">تصفير</button>' +
             '<button class="btn-success" style="padding:5px;font-size:11px;margin:2px;" onclick="openPartialPaymentModal(&quot;' + child.key + '&quot;,&quot;' + cl.name + '&quot;,' + (cl.debt || 0) + ')">💵 دفع جزئي</button>' +
             '<button class="btn-blue" style="padding:5px;font-size:11px;margin:2px;" onclick="viewClientPayments(&quot;' + child.key + '&quot;,&quot;' + cl.name + '&quot;)">📋 سجل الدفعات</button>' +
@@ -2697,8 +2812,9 @@
         if(tbody) tbody.innerHTML = "";
         snapshot.forEach(child => {
             let ua = child.val(); ua._key = child.key; userAccounts.push(ua);
-            if(tbody) tbody.innerHTML += '<tr><td>' + ua.name + '</td><td>' + ua.id + '</td><td>' + ua.password + '</td><td style="color:var(--success-color);font-weight:700;">' + (ua.balance || 0) + '$</td><td>' + (ua.debt || 0) + '$</td>' +
-            '<td><button class="btn-gold" style="padding:5px;font-size:11px;margin:2px;" onclick="openBalanceModal(&quot;' + child.key + '&quot;,&quot;' + ua.name + '&quot;,' + (ua.balance || 0) + ')">💰 إضافة</button>' + '<button class="btn-blue" style="padding:5px;font-size:11px;margin:2px;" onclick="openEditBalanceModal(&quot;' + child.key + '&quot;,&quot;' + ua.name + '&quot;,' + (ua.balance || 0) + ')">✏️ تعديل</button>' + '<button class="btn-warning" style="padding:5px;font-size:11px;margin:2px;" onclick="openUserTxnModal(&quot;' + child.key + '&quot;,&quot;' + ua.name + '&quot;)">📋 سجل</button>' +
+            const waLink2 = ua.whatsapp ? '<a href="https://api.whatsapp.com/send?phone=' + ua.whatsapp + '" target="_blank" style="color:var(--success-color);font-weight:700;">' + ua.whatsapp + '</a>' : '—';
+            if(tbody) tbody.innerHTML += '<tr><td>' + ua.name + '</td><td>' + ua.id + '</td><td>' + ua.password + '</td><td>' + waLink2 + '</td><td style="color:var(--success-color);font-weight:700;">' + (ua.balance || 0) + '$</td><td>' + (ua.debt || 0) + '$</td>' +
+            '<td><button class="btn-gold" style="padding:5px;font-size:11px;margin:2px;" onclick="openBalanceModal(&quot;' + child.key + '&quot;,&quot;' + ua.name + '&quot;,' + (ua.balance || 0) + ')">💰 إضافة</button>' + '<button class="btn-blue" style="padding:5px;font-size:11px;margin:2px;" onclick="openEditBalanceModal(&quot;' + child.key + '&quot;,&quot;' + ua.name + '&quot;,' + (ua.balance || 0) + ')">✏️ تعديل</button>' + '<button class="btn-success" style="padding:5px;font-size:11px;margin:2px;" onclick="openEditWhatsappModal(&quot;' + child.key + '&quot;,&quot;' + ua.name + '&quot;,&quot;' + (ua.whatsapp || '') + '&quot;)">📱 واتساب</button>' + '<button class="btn-warning" style="padding:5px;font-size:11px;margin:2px;" onclick="openUserTxnModal(&quot;' + child.key + '&quot;,&quot;' + ua.name + '&quot;)">📋 سجل</button>' +
             '<button class="btn-danger" style="padding:5px;font-size:11px;margin:2px;" onclick="deleteUserAccount(&quot;' + child.key + '&quot;,&quot;' + ua.name + '&quot;)">🗑️ حذف</button></td></tr>';
         });
         if(currentLoggedUser) {
@@ -2711,7 +2827,7 @@
         staffAccounts = [];
         snapshot.forEach(child => { staffAccounts.push(child.val()); });
         renderStaffTable();
-        if(staffAccounts.length === 0) db.ref('staff/روكا').set({ username: "روكا", password: "123" });
+        if(staffAccounts.length === 0) db.ref('staff/كريم').set({ username: "كريم", password: "123" });
     });
 
     db.ref('shared_staff_balance').on('value', snapshot => {
@@ -2761,20 +2877,31 @@
                     const destText = req.destination === 'self' ? 'لنفسه' : 'للغير (' + req.targetId + ')';
                     const appName = req.appName ? '🎮 ' + req.appName + '\n' : '';
                     const copyText = 'ID: ' + req.userId + ' | المبلغ: ' + req.amount + ' $ | الوجهة: ' + destText;
+                    const targetIdCopyBtn = req.destination === 'other' 
+                        ? '<button class="btn-copy" onclick="copyToClipboard(\'' + req.targetId + '\')">📋 نسخ ID الهدف</button>' 
+                        : '';
+                    const userAccNotif = userAccounts.find(u => u.id === req.userId);
+                    const userBalanceNotif = userAccNotif ? (userAccNotif.balance || 0).toFixed(2) : '0.00';
+                    const userDebtNotif = userAccNotif ? (userAccNotif.debt || 0).toFixed(2) : '0.00';
+                                        const whatsappBtn = req.userId ? 
+                        '<button class="btn-success" style="padding:8px;font-size:12px;background:linear-gradient(135deg,#25D366,#128C7E)!important;" onclick="sendWhatsAppFromLog(\'' + req.userId + '\',' + req.amount + ')">📱 واتساب</button>' : '';
                     item.innerHTML = 
                         '<div class="notif-title">🆕 طلب شحن جديد</div>' +
                         '<div class="notif-details">' +
                             'من: <strong>' + req.userName + '</strong><br>' +
                             'ID: <strong style="color:var(--primary-color);">' + req.userId + '</strong>' +
-                            '<button class="btn-copy" onclick="copyToClipboard(\'' + req.userId + '\')">📋 نسخ</button><br>' +
+                            '<button class="btn-copy" onclick="copyToClipboard(\'' + req.userId + '\')">📋 نسخ ID</button><br>' +
+                            '💰 <strong>الرصيد:</strong> <span style="color:var(--success-color);font-weight:700;">' + userBalanceNotif + ' $</span> | ' +
+                            '📉 <strong>المديونية:</strong> <span style="color:var(--danger-color);font-weight:700;">' + userDebtNotif + ' $</span><br>' +
                             'المبلغ: <strong style="color:var(--primary-color);">' + req.amount + ' $</strong><br>' +
                             (appName ? appName : '') +
-                            'الوجهة: ' + destText +
+                            'الوجهة: ' + destText + targetIdCopyBtn + '<br>' +
                             '<button class="btn-copy" onclick="copyToClipboard(\'' + copyText + '\')">📋 نسخ الكل</button><br>' +
                             'الوقت: ' + req.time +
                         '</div>' +
                         '<div class="notif-actions">' +
                             '<button class="btn-success" onclick="approveUserRequest(\'' + req._key + '\')">✅ تم العمل</button>' +
+                            whatsappBtn +
                             '<button class="btn-danger" onclick="rejectUserRequest(\'' + req._key + '\')">❌ رفض</button>' +
                         '</div>';
                     list.appendChild(item);
@@ -2819,6 +2946,7 @@
             const chargeDest = document.querySelector('input[name="userChargeDest"]:checked').value;
             const amount = parseFloat(document.getElementById('userChargeAmount').value);
             if (!amount || amount <= 0) { alert("❌ يرجى إدخال مبلغ صحيح!"); return; }
+            // الرصيد ثابت للعرض فقط - لا يتم التحقق منه
             let targetId = currentLoggedUser.id;
             if(chargeDest === 'other') {
                 targetId = document.getElementById('userOtherTargetId').value.trim();
@@ -2867,33 +2995,13 @@
             let userBalanceDeducted = false;
             let deductAmountFromUser = 0;
 
+            let newUserDebt = 0;
             return userAccRef.once('value').then(uSnap => {
                 const uData = uSnap.val() || {};
-                const currentUserBalance = uData.balance || 0;
-
-                if (currentUserBalance >= reqData.amount) {
-                    const newUserBalance = currentUserBalance - reqData.amount;
-                    userBalanceDeducted = true;
-                    deductAmountFromUser = reqData.amount;
-                    const code = generateTxnCode();
-                    const now = new Date().toLocaleDateString('en-US') + ', ' + new Date().toLocaleTimeString('en-US');
-                    const txn = { type: 'deduct', amount: reqData.amount, code: code, date: now, description: 'خصم مقابل شحنة معتمدة (طلب #' + requestKey.substring(0, 6) + ')', balanceAfter: newUserBalance, admin: currentLoggedStaff };
-                    return db.ref('user_transactions/' + reqData.userKey).push().set(txn).then(() => {
-                        return userAccRef.update({ balance: newUserBalance });
-                    });
-                } else if (currentUserBalance > 0) {
-                    const remaining = reqData.amount - currentUserBalance;
-                    userBalanceDeducted = true;
-                    deductAmountFromUser = currentUserBalance;
-                    const code = generateTxnCode();
-                    const now = new Date().toLocaleDateString('en-US') + ', ' + new Date().toLocaleTimeString('en-US');
-                    const txn = { type: 'deduct', amount: currentUserBalance, code: code, date: now, description: 'خصم جزئي مقابل شحنة (طلب #' + requestKey.substring(0, 6) + ') - المتبقي ' + remaining.toFixed(2) + ' $ مديونية', balanceAfter: 0, admin: currentLoggedStaff };
-                    return db.ref('user_transactions/' + reqData.userKey).push().set(txn).then(() => {
-                        return userAccRef.update({ balance: 0, debt: (uData.debt || 0) + remaining });
-                    });
-                } else {
-                    return userAccRef.update({ debt: (uData.debt || 0) + reqData.amount });
-                }
+                newUserDebt = (uData.debt || 0) + reqData.amount;
+                // الرصيد ثابت للعرض فقط - لا يتم خصمه
+                // نضيف المبلغ للمديونية فقط
+                return userAccRef.update({ debt: newUserDebt });
             }).then(() => {
                 return clientRef.once('value').then(snap => {
                     const data = snap.val();
@@ -2910,15 +3018,25 @@
                 sendToGoogleSheet("appendRow", { staff: currentLoggedStaff, clientName: reqData.userName, clientId: reqData.userId, destination: reqData.destination === 'self' ? 'لنفسه' : 'للغير', chargedId: reqData.targetId, amount: reqData.amount, time: reqData.time, source: 'user_portal', appName: reqData.appName || '' });
                 notifyRequestApproved(reqData, currentLoggedStaff);
                 let msg = '✅ تمت الموافقة على الطلب وتوثيق الحركة!';
-                if (userBalanceDeducted && deductAmountFromUser >= reqData.amount) {
-                    msg += '\n💰 تم خصم ' + reqData.amount.toFixed(2) + ' $ من رصيد المستخدم.';
-                } else if (userBalanceDeducted && deductAmountFromUser > 0) {
-                    msg += '\n💰 تم خصم ' + deductAmountFromUser.toFixed(2) + ' $ من الرصيد والباقي مديونية.';
-                } else {
-                    msg += '\n⚠️ المستخدم ليس لديه رصيد - تمت إضافة المبلغ كمديونية.';
-                }
                 msg += '\n📊 تم خصم ' + reqData.amount.toFixed(2) + ' $ من الرصيد المشترك للموظفين.';
+                msg += '\n💰 تمت إضافة المبلغ للمديونية.';
                 alert(msg);
+                // إرسال إشعار واتساب للعميل
+                const clientForWa = clientsDatabase.find(c => c.id === reqData.userId);
+                const userAccForWa = userAccounts.find(u => u.id === reqData.userId);
+                if (clientForWa && clientForWa.whatsapp) {
+                    setTimeout(() => {
+                        if (confirm("📱 هل تريد إرسال إشعار واتساب للعميل الآن؟")) {
+                            sendWhatsAppNotification(
+                                clientForWa.whatsapp,
+                                reqData.userName,
+                                reqData.amount,
+                                userAccForWa ? (userAccForWa.balance || 0) : 0,
+                                newUserDebt
+                            );
+                        }
+                    }, 500);
+                }
                 updateNotificationBadge();
             });
         }).catch(err => { console.error("Approve error:", err); alert("❌ خطأ: " + err.message); });
@@ -2928,7 +3046,11 @@
         if(!confirm("هل أنت متأكد من رفض هذا الطلب؟")) return;
         const reqRef = db.ref('user_requests/' + requestKey);
         reqRef.update({ status: 'rejected', staff: currentLoggedStaff || 'system', processedTime: new Date().toLocaleDateString('en-US') + ', ' + new Date().toLocaleTimeString('en-US') }).then(() => { 
-            showToast('❌ تم رفض الطلب'); 
+            showToast('❌ تم رفض الطلب');
+            reqRef.once('value').then(snap => {
+                const reqData = snap.val();
+                if(reqData) notifyRequestRejected(reqData, currentLoggedStaff || 'system');
+            });
             updateNotificationBadge(); 
         }).catch(err => { alert('❌ خطأ: ' + err.message); });
     }
@@ -3068,11 +3190,12 @@
         const name = document.getElementById('newUserAccName').value.trim();
         const id = document.getElementById('newUserAccId').value.trim();
         const password = document.getElementById('newUserAccPass').value.trim();
+        const whatsapp = document.getElementById('newUserAccWhatsapp').value.trim();
         const clientExists = clientsDatabase.some(c => c.id === id);
         if(!clientExists) { alert("⚠️ تنبيه: هذا الـ ID غير موجود في قاعدة العملاء. يجب إضافته أولاً كعميل."); return; }
         const accExists = userAccounts.some(u => u.id === id);
         if(accExists) { alert("❌ خطأ: حساب مستخدم بهذا الـ ID موجود بالفعل!"); return; }
-        const userPayload = { name: name, id: id, password: password, balance: 0, debt: 0, createdAt: new Date().toLocaleDateString('en-US') + ', ' + new Date().toLocaleTimeString('en-US') };
+        const userPayload = { name: name, id: id, password: password, whatsapp: whatsapp, balance: 0, debt: 0, createdAt: new Date().toLocaleDateString('en-US') + ', ' + new Date().toLocaleTimeString('en-US') };
         db.ref('user_accounts').push().set(userPayload)
         .then(() => { alert('✅ تم إنشاء حساب المستخدم بنجاح!\n\nالاسم: ' + name + '\nID: ' + id + '\nالباسورد: ' + password); document.getElementById('addUserAccountForm').reset(); })
         .catch(err => { alert('❌ خطأ: ' + err.message); });
@@ -3297,8 +3420,7 @@
             }).then(() => {
                 showToast('✅ تم تسجيل الدفع بنجاح!\nالمبلغ: ' + amount.toFixed(2) + ' $\nالمديونية المتبقية: ' + newDebt.toFixed(2) + ' $');
                 closePartialPaymentModal();
-                const msg = '💵 *دفع جزئي مسجل*\n\n👤 *العميل:* ' + (clientData.name || '') + '\n🆔 *ID:* ' + (clientData.id || '') + '\n💰 *المبلغ المدفوع:* ' + amount.toFixed(2) + ' $\n📉 *المديونية السابقة:* ' + currentDebt.toFixed(2) + ' $\n📊 *المديونية المتبقية:* ' + newDebt.toFixed(2) + ' $\n📝 *ملاحظة:* ' + (note || 'دفع جزئي') + '\n⏰ ' + now;
-                sendTelegramToAllActiveBots(msg);
+                notifyPartialPayment(clientData.name || '', clientData.id || '', amount, currentDebt, newDebt, note, currentLoggedStaff || 'system', now);
             });
         }).catch(err => {
             if (err !== 'amount_exceeds_debt') {
@@ -3361,7 +3483,7 @@
 
             let reportHtml = '<div id="pdf-report" style="width:210mm;padding:15mm;background:#ffffff;direction:rtl;font-family:Arial,sans-serif;color:#000;box-sizing:border-box;">';
             reportHtml += '<div style="text-align:center;margin-bottom:15px;">';
-            reportHtml += '<h2 style="color:#cc0000;margin:0;font-size:22px;">ROKA Agency</h2>';
+            reportHtml += '<h2 style="color:#cc0000;margin:0;font-size:22px;">روكا Recharge Agency</h2>';
             reportHtml += '<h3 style="color:#333;margin:5px 0;font-size:16px;">تقرير جميع دفعات العملاء</h3>';
             reportHtml += '<p style="color:#666;font-size:12px;margin:5px 0;">تاريخ التقرير: ' + new Date().toLocaleDateString('en-US') + '</p>';
             reportHtml += '<p style="color:#666;font-size:12px;margin:5px 0;">إجمالي الدفعات: ' + totalPaid.toFixed(2) + ' $ | عدد العمليات: ' + allPayments.length + '</p>';
@@ -3428,7 +3550,7 @@
 
             let reportHtml = '<div id="pdf-report" style="width:210mm;padding:15mm;background:#ffffff;direction:rtl;font-family:Arial,sans-serif;color:#000;box-sizing:border-box;">';
             reportHtml += '<div style="text-align:center;margin-bottom:15px;">';
-            reportHtml += '<h2 style="color:#cc0000;margin:0;font-size:22px;">ROKA Agency</h2>';
+            reportHtml += '<h2 style="color:#cc0000;margin:0;font-size:22px;">روكا Recharge Agency</h2>';
             reportHtml += '<h3 style="color:#333;margin:5px 0;font-size:16px;">فاتورة دفعات العميل</h3>';
             reportHtml += '<p style="color:#666;font-size:12px;margin:5px 0;">العميل: ' + clientName + '</p>';
             reportHtml += '<p style="color:#666;font-size:12px;margin:5px 0;">تاريخ الفاتورة: ' + new Date().toLocaleDateString('en-US') + '</p>';
@@ -3570,7 +3692,28 @@
         const id = document.getElementById('idSearchInput').value.trim();
         const typeSelected = document.querySelector('input[name="targetType"]:checked').value;
         const found = clientsDatabase.find(c => c.id === id && c.type === typeSelected);
-        if (found) { document.getElementById('clientSelect').value = found.name; document.getElementById('clientStaticId').value = found.id; }
+        if (found) { 
+            document.getElementById('clientSelect').value = found.name; 
+            document.getElementById('clientStaticId').value = found.id;
+            // Show balance and debt
+            const userAcc = userAccounts.find(u => u.id === found.id);
+            let balanceHtml = '';
+            if (userAcc) {
+                balanceHtml = '<div style="margin-top:8px;padding:10px;background:rgba(0,204,102,0.1);border:1px solid var(--success-color);border-radius:8px;text-align:center;">' +
+                    '<span style="color:var(--success-color);font-weight:700;">💰 الرصيد: ' + (userAcc.balance || 0).toFixed(2) + ' $</span> | ' +
+                    '<span style="color:var(--danger-color);font-weight:700;">📉 المديونية: ' + (userAcc.debt || 0).toFixed(2) + ' $</span>' +
+                    '</div>';
+            }
+            const existingBalance = document.getElementById('clientBalanceInfo');
+            if (existingBalance) existingBalance.remove();
+            const idField = document.getElementById('clientStaticId');
+            if (idField && idField.parentNode) {
+                const div = document.createElement('div');
+                div.id = 'clientBalanceInfo';
+                div.innerHTML = balanceHtml;
+                idField.parentNode.appendChild(div);
+            }
+        }
     }
 
     function filterAdminTable() {
@@ -3619,12 +3762,244 @@
     }
 
     function notifyNewRequest(requestData) {
-        const appInfo = requestData.appName ? '🎮 *البرنامج:* ' + requestData.appName + '\n' : '';
-        const message = '🆕 *طلب شحن جديد!*\n\n👤 *العميل:* ' + requestData.userName + '\n🆔 *ID:* ' + requestData.userId + '\n' + appInfo + '💰 *المبلغ:* ' + requestData.amount + ' $\n🎯 *الوجهة:* ' + (requestData.destination === 'self' ? 'لنفسه' : 'للغير (' + requestData.targetId + ')') + '\n⏰ *الوقت:* ' + requestData.time + '\n\n🔔 يرجى مراجعة لوحة التحكم للموافقة على الطلب.';
+    db.ref('user_accounts/' + requestData.userKey).once('value').then(snap => {
+        const userData = snap.val() || {};
+        const balance = (userData.balance || 0).toFixed(2);
+        const debt = (userData.debt || 0).toFixed(2);
+
+        const appInfo = requestData.appName ? '\uD83C\uDFAE *\u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062C:* ' + requestData.appName + '\n' : '';
+        const destText = requestData.destination === 'self' 
+            ? '\u0644\u0646\u0641\u0633\u0647' 
+            : '\u0644\u0644\u063A\u064A\u0631 (' + requestData.targetId + ')';
+
+        const message = 
+            '\uD83C\uDD95 *\u0637\u0644\u0628 \u0634\u062D\u0646 \u062C\u062F\u064A\u062F!*\n\n' +
+            '\uD83D\uDC64 *\u0627\u0644\u0639\u0645\u064A\u0644:* ' + requestData.userName + '\n' +
+            '\uD83C\uDD94 *ID:* ' + requestData.userId + '\n' +
+            appInfo +
+            '\uD83D\uDCB0 *\u0627\u0644\u0645\u0628\u0644\u063A:* ' + requestData.amount + ' $\n' +
+            '\uD83C\uDFAF *\u0627\u0644\u0648\u062C\u0647\u0629:* ' + destText + '\n' +
+            '\uD83D\uDC8E *\u0627\u0644\u0631\u0635\u064A\u062F:* ' + balance + ' $\n' +
+            '\uD83D\uDCC9 *\u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629:* ' + debt + ' $\n' +
+            '\u23F0 *\u0627\u0644\u0648\u0642\u062A:* ' + requestData.time + '\n\n' +
+            '\uD83D\uDD14 \u064A\u0631\u062C\u0649 \u0645\u0631\u0627\u062C\u0639\u0629 \u0644\u0648\u062D\u0629 \u0627\u0644\u062A\u062D\u0643\u0645 \u0644\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0627\u0644\u0637\u0644\u0628.';
+
         sendTelegramToAllActiveBots(message);
+    }).catch(() => {
+        const appInfo = requestData.appName ? '\uD83C\uDFAE *\u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062C:* ' + requestData.appName + '\n' : '';
+        const destText = requestData.destination === 'self' 
+            ? '\u0644\u0646\u0641\u0633\u0647' 
+            : '\u0644\u0644\u063A\u064A\u0631 (' + requestData.targetId + ')';
+
+        const message = 
+            '\uD83C\uDD95 *\u0637\u0644\u0628 \u0634\u062D\u0646 \u062C\u062F\u064A\u062F!*\n\n' +
+            '\uD83D\uDC64 *\u0627\u0644\u0639\u0645\u064A\u0644:* ' + requestData.userName + '\n' +
+            '\uD83C\uDD94 *ID:* ' + requestData.userId + '\n' +
+            appInfo +
+            '\uD83D\uDCB0 *\u0627\u0644\u0645\u0628\u0644\u063A:* ' + requestData.amount + ' $\n' +
+            '\uD83C\uDFAF *\u0627\u0644\u0648\u062C\u0647\u0629:* ' + destText + '\n' +
+            '\uD83D\uDC8E *\u0627\u0644\u0631\u0635\u064A\u062F:* \u2014\n' +
+            '\uD83D\uDCC9 *\u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629:* \u2014\n' +
+            '\u23F0 *\u0627\u0644\u0648\u0642\u062A:* ' + requestData.time + '\n\n' +
+            '\uD83D\uDD14 \u064A\u0631\u062C\u0649 \u0645\u0631\u0627\u062C\u0639\u0629 \u0644\u0648\u062D\u0629 \u0627\u0644\u062A\u062D\u0643\u0645 \u0644\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0627\u0644\u0637\u0644\u0628.';
+
+        sendTelegramToAllActiveBots(message);
+    });
+}
+
+function notifyRequestApproved(requestData, staffName) {
+    db.ref('user_accounts/' + requestData.userKey).once('value').then(snap => {
+        const userData = snap.val() || {};
+        const balance = (userData.balance || 0).toFixed(2);
+        const debt = (userData.debt || 0).toFixed(2);
+
+        const appInfo = requestData.appName ? '\uD83C\uDFAE *\u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062C:* ' + requestData.appName + '\n' : '';
+        const destText = requestData.destination === 'self' 
+            ? '\u0644\u0646\u0641\u0633\u0647' 
+            : '\u0644\u0644\u063A\u064A\u0631 (' + requestData.targetId + ')';
+
+        const message = 
+            '\u2705 *\u062A\u0645\u062A \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0637\u0644\u0628 \u0634\u062D\u0646*\n\n' +
+            '\uD83D\uDC64 *\u0627\u0644\u0639\u0645\u064A\u0644:* ' + requestData.userName + '\n' +
+            '\uD83C\uDD94 *ID:* ' + requestData.userId + '\n' +
+            appInfo +
+            '\uD83D\uDCB0 *\u0627\u0644\u0645\u0628\u0644\u063A:* ' + requestData.amount + ' $\n' +
+            '\uD83C\uDFAF *\u0627\u0644\u0648\u062C\u0647\u0629:* ' + destText + '\n' +
+            '\uD83D\uDC8E *\u0627\u0644\u0631\u0635\u064A\u062F:* ' + balance + ' $\n' +
+            '\uD83D\uDCC9 *\u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629:* ' + debt + ' $\n' +
+            '\uD83D\uDC54 *\u062A\u0645\u062A \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0628\u0648\u0627\u0633\u0637\u0629:* ' + staffName + '\n' +
+            '\u23F0 *\u0627\u0644\u0648\u0642\u062A:* ' + new Date().toLocaleString('ar-EG');
+
+        sendTelegramToAllActiveBots(message);
+    });
+}
+
+function notifyManualShipment(clientName, clientId, amount, destination, chargedId, staffName, time) {
+    const userAcc = userAccounts.find(u => u.id === clientId);
+    const userKey = userAcc ? userAcc._key : null;
+
+    const sendMsg = (balance, debt) => {
+        const destText = destination === 'self' || destination === '\u0644\u0646\u0641\u0633\u0647' 
+            ? '\u0644\u0646\u0641\u0633\u0647' 
+            : '\u0644\u0644\u063A\u064A\u0631 (' + chargedId + ')';
+
+        const message = 
+            '\u2705 *\u0634\u062D\u0646 \u064A\u062F\u0648\u064A \u062C\u062F\u064A\u062F*\n\n' +
+            '\uD83D\uDC64 *\u0627\u0644\u0639\u0645\u064A\u0644:* ' + clientName + '\n' +
+            '\uD83C\uDD94 *ID:* ' + clientId + '\n' +
+            '\uD83D\uDCB0 *\u0627\u0644\u0645\u0628\u0644\u063A:* ' + amount + ' $\n' +
+            '\uD83C\uDFAF *\u0627\u0644\u0648\u062C\u0647\u0629:* ' + destText + '\n' +
+            '\uD83D\uDC8E *\u0627\u0644\u0631\u0635\u064A\u062F:* ' + balance + ' $\n' +
+            '\uD83D\uDCC9 *\u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629:* ' + debt + ' $\n' +
+            '\uD83D\uDC54 *\u0627\u0644\u0645\u0648\u0638\u0641:* ' + staffName + '\n' +
+            '\u23F0 *\u0627\u0644\u0648\u0642\u062A:* ' + time;
+
+        sendTelegramToAllActiveBots(message);
+    };
+
+    if (userKey) {
+        db.ref('user_accounts/' + userKey).once('value').then(snap => {
+            const data = snap.val() || {};
+            sendMsg((data.balance || 0).toFixed(2), (data.debt || 0).toFixed(2));
+        }).catch(() => sendMsg('\u2014', '\u2014'));
+    } else {
+        sendMsg('\u2014', '\u2014');
+    }
+}
+
+function notifyPartialPayment(clientName, clientId, amount, previousDebt, newDebt, note, adminName, time) {
+    const userAcc = userAccounts.find(u => u.id === clientId);
+    const userKey = userAcc ? userAcc._key : null;
+
+    const sendMsg = (balance) => {
+        const message = 
+            '\uD83D\uDCB5 *\u062F\u0641\u0639 \u062C\u0632\u0626\u064A \u0645\u0633\u062C\u0644*\n\n' +
+            '\uD83D\uDC64 *\u0627\u0644\u0639\u0645\u064A\u0644:* ' + clientName + '\n' +
+            '\uD83C\uDD94 *ID:* ' + clientId + '\n' +
+            '\uD83D\uDCB0 *\u0627\u0644\u0645\u0628\u0644\u063A \u0627\u0644\u0645\u062F\u0641\u0648\u0639:* ' + amount.toFixed(2) + ' $\n' +
+            '\uD83D\uDC8E *\u0627\u0644\u0631\u0635\u064A\u062F:* ' + balance + ' $\n' +
+            '\uD83D\uDCC9 *\u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629:* ' + previousDebt.toFixed(2) + ' $\n' +
+            '\uD83D\uDCCA *\u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629 \u0627\u0644\u0645\u062A\u0628\u0642\u064A\u0629:* ' + newDebt.toFixed(2) + ' $\n' +
+            '\uD83D\uDCDD *\u0645\u0644\u0627\u062D\u0638\u0629:* ' + (note || '\u062F\u0641\u0639 \u062C\u0632\u0626\u064A') + '\n' +
+            '\uD83D\uDC54 *\u0633\u062C\u0644\u0647:* ' + adminName + '\n' +
+            '\u23F0 ' + time;
+
+        sendTelegramToAllActiveBots(message);
+    };
+
+    if (userKey) {
+        db.ref('user_accounts/' + userKey).once('value').then(snap => {
+            const data = snap.val() || {};
+            sendMsg((data.balance || 0).toFixed(2));
+        }).catch(() => sendMsg('\u2014'));
+    } else {
+        sendMsg('\u2014');
+    }
+}
+
+function notifyRequestRejected(requestData, staffName) {
+    db.ref('user_accounts/' + requestData.userKey).once('value').then(snap => {
+        const userData = snap.val() || {};
+        const balance = (userData.balance || 0).toFixed(2);
+        const debt = (userData.debt || 0).toFixed(2);
+
+        const appInfo = requestData.appName ? '\uD83C\uDFAE *\u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062C:* ' + requestData.appName + '\n' : '';
+
+        const message = 
+            '\u274C *\u062A\u0645 \u0631\u0641\u0636 \u0637\u0644\u0628 \u0634\u062D\u0646*\n\n' +
+            '\uD83D\uDC64 *\u0627\u0644\u0639\u0645\u064A\u0644:* ' + requestData.userName + '\n' +
+            '\uD83C\uDD94 *ID:* ' + requestData.userId + '\n' +
+            appInfo +
+            '\uD83D\uDCB0 *\u0627\u0644\u0645\u0628\u0644\u063A:* ' + requestData.amount + ' $\n' +
+            '\uD83D\uDC8E *\u0627\u0644\u0631\u0635\u064A\u062F:* ' + balance + ' $\n' +
+            '\uD83D\uDCC9 *\u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629:* ' + debt + ' $\n' +
+            '\uD83D\uDC54 *\u062A\u0645 \u0627\u0644\u0631\u0641\u0636 \u0628\u0648\u0627\u0633\u0637\u0629:* ' + staffName + '\n' +
+            '\u23F0 *\u0627\u0644\u0648\u0642\u062A:* ' + new Date().toLocaleString('ar-EG');
+
+        sendTelegramToAllActiveBots(message);
+    });
+}
+
+function sendToGoogleSheet(actionType, payload) {
+        if(!globalScriptUrl) {
+            console.error("globalScriptUrl is empty!");
+            return;
+        }
+        console.log("Sending to Google Sheet:", actionType, payload);
+        fetch(globalScriptUrl, { 
+            method: "POST", 
+            headers: { "Content-Type": "text/plain;charset=utf-8" }, 
+            body: JSON.stringify({
+                action: actionType,
+                data: payload
+            })
+        })
+        .then(response => {
+            console.log("Response status:", response.status);
+            return response.json();
+        })
+        .then(result => {
+            console.log("Google Sheet result:", result);
+            if(result.status === "success") {
+                showToast("✅ تم التسجيل في Google Sheets!");
+            } else {
+                console.error("Sheet error:", result.message);
+                showToast("❌ خطأ في Sheets: " + result.message);
+            }
+        })
+        .catch(err => {
+            console.error("Fetch error:", err);
+            showToast("❌ خطأ في الاتصال: " + err.message);
+        });
     }
 
-    function notifyRequestApproved(requestData, staffName) {
+    function notifyNewRequest(requestData) {
+    db.ref('user_accounts/' + requestData.userKey).once('value').then(snap => {
+        const userData = snap.val() || {};
+        const balance = (userData.balance || 0).toFixed(2);
+        const debt = (userData.debt || 0).toFixed(2);
+
+        const appInfo = requestData.appName ? '\uD83C\uDFAE *\u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062C:* ' + requestData.appName + '\n' : '';
+        const destText = requestData.destination === 'self' 
+            ? '\u0644\u0646\u0641\u0633\u0647' 
+            : '\u0644\u0644\u063A\u064A\u0631 (' + requestData.targetId + ')';
+
+        const message = 
+            '\uD83C\uDD95 *\u0637\u0644\u0628 \u0634\u062D\u0646 \u062C\u062F\u064A\u062F!*\n\n' +
+            '\uD83D\uDC64 *\u0627\u0644\u0639\u0645\u064A\u0644:* ' + requestData.userName + '\n' +
+            '\uD83C\uDD94 *ID:* ' + requestData.userId + '\n' +
+            appInfo +
+            '\uD83D\uDCB0 *\u0627\u0644\u0645\u0628\u0644\u063A:* ' + requestData.amount + ' $\n' +
+            '\uD83C\uDFAF *\u0627\u0644\u0648\u062C\u0647\u0629:* ' + destText + '\n' +
+            '\uD83D\uDC8E *\u0627\u0644\u0631\u0635\u064A\u062F:* ' + balance + ' $\n' +
+            '\uD83D\uDCC9 *\u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629:* ' + debt + ' $\n' +
+            '\u23F0 *\u0627\u0644\u0648\u0642\u062A:* ' + requestData.time + '\n\n' +
+            '\uD83D\uDD14 \u064A\u0631\u062C\u0649 \u0645\u0631\u0627\u062C\u0639\u0629 \u0644\u0648\u062D\u0629 \u0627\u0644\u062A\u062D\u0643\u0645 \u0644\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0627\u0644\u0637\u0644\u0628.';
+
+        sendTelegramToAllActiveBots(message);
+    }).catch(() => {
+        const appInfo = requestData.appName ? '\uD83C\uDFAE *\u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062C:* ' + requestData.appName + '\n' : '';
+        const destText = requestData.destination === 'self' 
+            ? '\u0644\u0646\u0641\u0633\u0647' 
+            : '\u0644\u0644\u063A\u064A\u0631 (' + requestData.targetId + ')';
+
+        const message = 
+            '\uD83C\uDD95 *\u0637\u0644\u0628 \u0634\u062D\u0646 \u062C\u062F\u064A\u062F!*\n\n' +
+            '\uD83D\uDC64 *\u0627\u0644\u0639\u0645\u064A\u0644:* ' + requestData.userName + '\n' +
+            '\uD83C\uDD94 *ID:* ' + requestData.userId + '\n' +
+            appInfo +
+            '\uD83D\uDCB0 *\u0627\u0644\u0645\u0628\u0644\u063A:* ' + requestData.amount + ' $\n' +
+            '\uD83C\uDFAF *\u0627\u0644\u0648\u062C\u0647\u0629:* ' + destText + '\n' +
+            '\uD83D\uDC8E *\u0627\u0644\u0631\u0635\u064A\u062F:* \u2014\n' +
+            '\uD83D\uDCC9 *\u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629:* \u2014\n' +
+            '\u23F0 *\u0627\u0644\u0648\u0642\u062A:* ' + requestData.time + '\n\n' +
+            '\uD83D\uDD14 \u064A\u0631\u062C\u0649 \u0645\u0631\u0627\u062C\u0639\u0629 \u0644\u0648\u062D\u0629 \u0627\u0644\u062A\u062D\u0643\u0645 \u0644\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0627\u0644\u0637\u0644\u0628.';
+
+        sendTelegramToAllActiveBots(message);
+    });
+}
+
+function notifyRequestApproved(requestData, staffName) {
         const appInfo = requestData.appName ? '🎮 *البرنامج:* ' + requestData.appName + '\n' : '';
         const message = '✅ *تمت الموافقة على طلب شحن*\n\n👤 *العميل:* ' + requestData.userName + '\n' + appInfo + '💰 *المبلغ:* ' + requestData.amount + ' $\n👔 *تمت الموافقة بواسطة:* ' + staffName + '\n⏰ *الوقت:* ' + new Date().toLocaleString('ar-EG');
         sendTelegramToAllActiveBots(message);
@@ -3763,7 +4138,7 @@
 
             let reportHtml = '<div id="pdf-report" style="width:210mm;padding:15mm;background:#ffffff;direction:rtl;font-family:Arial,sans-serif;color:#000;box-sizing:border-box;">';
             reportHtml += '<div style="text-align:center;margin-bottom:15px;">';
-            reportHtml += '<h2 style="color:#cc0000;margin:0;font-size:22px;">ROKA Agency</h2>';
+            reportHtml += '<h2 style="color:#cc0000;margin:0;font-size:22px;">روكا Recharge Agency</h2>';
             reportHtml += '<h3 style="color:#333;margin:5px 0;font-size:16px;">فاتورة استخدام الرصيد المشترك</h3>';
             reportHtml += '<p style="color:#666;font-size:12px;margin:5px 0;">تاريخ الفاتورة: ' + new Date().toLocaleDateString('en-US') + '</p>';
             reportHtml += '<hr style="border:1px solid #cc0000;margin:10px 0;"></div>';
@@ -3859,6 +4234,27 @@
         const typeSelected = document.querySelector('input[name="targetType"]:checked').value;
         const found = clientsDatabase.find(c => c.name === selectedName && c.type === typeSelected);
         document.getElementById('clientStaticId').value = found ? found.id : "";
+
+        // Show balance and debt under the ID field
+        let balanceHtml = '';
+        if (found) {
+            const userAcc = userAccounts.find(u => u.id === found.id);
+            if (userAcc) {
+                balanceHtml = '<div style="margin-top:8px;padding:10px;background:rgba(0,204,102,0.1);border:1px solid var(--success-color);border-radius:8px;text-align:center;">' +
+                    '<span style="color:var(--success-color);font-weight:700;">💰 الرصيد: ' + (userAcc.balance || 0).toFixed(2) + ' $</span> | ' +
+                    '<span style="color:var(--danger-color);font-weight:700;">📉 المديونية: ' + (userAcc.debt || 0).toFixed(2) + ' $</span>' +
+                    '</div>';
+            }
+        }
+        const existingBalance = document.getElementById('clientBalanceInfo');
+        if (existingBalance) existingBalance.remove();
+        const idField = document.getElementById('clientStaticId');
+        if (idField && idField.parentNode) {
+            const div = document.createElement('div');
+            div.id = 'clientBalanceInfo';
+            div.innerHTML = balanceHtml;
+            idField.parentNode.appendChild(div);
+        }
     }
 
     function lookupDebtById() {
@@ -3868,6 +4264,7 @@
         const resultBox = document.getElementById('searchResult');
         if(!searchId) { resultBox.style.display = 'none'; return; }
         const found = clientsDatabase.find(c => c.id === searchId);
+        const userAccLookup = userAccounts.find(u => u.id === searchId);
         resultBox.style.display = 'block';
         if(!found) { resultBox.innerHTML = '❌ الـ ID غير مسجل!'; return; }
         const fromDate = fromDateVal ? new Date(fromDateVal + 'T00:00:00') : null;
@@ -3894,44 +4291,79 @@
             let filteredDebt = 0;
             if (hasDateFilter) filteredDebt = filteredLogs.reduce((sum, l) => sum + (parseFloat(l.amount) || 0), 0);
             else filteredDebt = found.debt || 0;
-            let html = '';
-            html += '<h4>📌 بيانات العميل: ' + found.name + '</h4>';
-            html += '<div class="summary-row"><strong>الـ ID:</strong><span>' + found.id + '</span></div>';
-            html += '<div class="summary-row"><strong>الفئة:</strong><span>' + found.type + '</span></div>';
-            if (hasDateFilter) {
-                html += '<div class="summary-row"><strong>📅 الفترة:</strong><span>' + (fromDateVal || 'البداية') + ' &rarr; ' + (toDateVal || 'النهاية') + '</span></div>';
-                html += '<div class="summary-row"><strong>💰 المديونية في الفترة:</strong><span>' + filteredDebt.toFixed(2) + ' $</span></div>';
-                html += '<div class="summary-row"><strong>📊 عدد الشحنات في الفترة:</strong><span>' + filteredLogs.length + '</span></div>';
-                html += '<div class="summary-row"><strong>💰 المديونية الكلية:</strong><span style="color:#b3b3b3;">' + (found.debt || 0) + ' $</span></div>';
+
+            // Build WhatsApp message
+            const nowStr = new Date().toLocaleString('ar-EG');
+            let waMsg = '*\uD83D\uDCCB \u0641\u062D\u0635 \u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629 - \u0648\u0643\u0627\u0644\u0629 \u0627\u0644\u0645\u0644\u0648\u0643 \uD83D\uDC51*\n\n';
+            waMsg += '\uD83D\uDC64 *\u0627\u0644\u0639\u0645\u064A\u0644:* ' + found.name + '\n';
+            waMsg += '\uD83C\uDD94 *ID:* ' + found.id + '\n';
+            if (found.whatsapp) waMsg += '\uD83D\uDCF1 *\u0648\u0627\u062A\u0633\u0627\u0628:* ' + found.whatsapp + '\n';
+            if (userAccLookup) {
+                waMsg += '\uD83D\uDC8E *\u0627\u0644\u0631\u0635\u064A\u062F:* ' + (userAccLookup.balance || 0).toFixed(2) + ' $\n';
+                waMsg += '\uD83D\uDCC9 *\u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629 \u0627\u0644\u0643\u0644\u064A\u0629:* ' + (userAccLookup.debt || 0).toFixed(2) + ' $\n';
             } else {
-                html += '<div class="summary-row"><strong>💰 المديونية الكلية:</strong><span>' + (found.debt || 0) + ' $</span></div>';
-                html += '<div class="summary-row"><strong>📊 إجمالي الشحنات:</strong><span>' + (found.totalOrders || 0) + '</span></div>';
+                waMsg += '\uD83D\uDCC9 *\u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629 \u0627\u0644\u0643\u0644\u064A\u0629:* ' + (found.debt || 0).toFixed(2) + ' $\n';
+            }
+            waMsg += '\uD83D\uDCCA *\u0625\u062C\u0645\u0627\u0644\u064A \u0627\u0644\u0634\u062D\u0646\u0627\u062A:* ' + (found.totalOrders || 0) + '\n';
+            if (hasDateFilter) {
+                waMsg += '\n\uD83D\uDCC5 *\u0627\u0644\u0641\u062A\u0631\u0629:* ' + (fromDateVal || '\u0627\u0644\u0628\u062F\u0627\u064A\u0629') + ' \u2192 ' + (toDateVal || '\u0627\u0644\u0646\u0647\u0627\u064A\u0629') + '\n';
+                waMsg += '\uD83D\uDCB0 *\u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629 \u0641\u064A \u0627\u0644\u0641\u062A\u0631\u0629:* ' + filteredDebt.toFixed(2) + ' $\n';
+                waMsg += '\uD83D\uDCCA *\u0639\u062F\u062F \u0627\u0644\u0634\u062D\u0646\u0627\u062A \u0641\u064A \u0627\u0644\u0641\u062A\u0631\u0629:* ' + filteredLogs.length + '\n';
+            }
+            waMsg += '\n\u23F0 *\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0641\u062D\u0635:* ' + nowStr + '\n';
+            waMsg += '\n\uD83D\uDE4F \u0634\u0643\u0631\u0627\u064B \u0644\u062B\u0642\u062A\u0643\u0645 \u0628\u0640 \u0648\u0643\u0627\u0644\u0629 \u0627\u0644\u0645\u0644\u0648\u0643 \uD83D\uDC51';
+            const waPhone = found.whatsapp || (userAccLookup && userAccLookup.whatsapp ? userAccLookup.whatsapp : '');
+            const waLink = waPhone ? 'https://api.whatsapp.com/send?phone=' + waPhone + '&text=' + encodeURIComponent(waMsg) : '';
+
+            let html = '';
+            html += '<h4>\uD83D\uDCCC \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0639\u0645\u064A\u0644: ' + found.name + '</h4>';
+            html += '<div class="summary-row"><strong>\u0627\u0644\u0640 ID:</strong><span>' + found.id + '</span></div>';
+            html += '<div class="summary-row"><strong>\u0627\u0644\u0641\u0626\u0629:</strong><span>' + found.type + '</span></div>';
+            if (userAccLookup) {
+                html += '<div class="summary-row"><strong>\uD83D\uDCB0 \u0627\u0644\u0631\u0635\u064A\u062F:</strong><span style="color:var(--success-color);font-weight:700;">' + (userAccLookup.balance || 0).toFixed(2) + ' $</span></div>';
+                html += '<div class="summary-row"><strong>\uD83D\uDCC9 \u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629:</strong><span style="color:var(--danger-color);font-weight:700;">' + (userAccLookup.debt || 0).toFixed(2) + ' $</span></div>';
+            }
+            if (hasDateFilter) {
+                html += '<div class="summary-row"><strong>\uD83D\uDCC5 \u0627\u0644\u0641\u062A\u0631\u0629:</strong><span>' + (fromDateVal || '\u0627\u0644\u0628\u062F\u0627\u064A\u0629') + ' &rarr; ' + (toDateVal || '\u0627\u0644\u0646\u0647\u0627\u064A\u0629') + '</span></div>';
+                html += '<div class="summary-row"><strong>\uD83D\uDCB0 \u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629 \u0641\u064A \u0627\u0644\u0641\u062A\u0631\u0629:</strong><span>' + filteredDebt.toFixed(2) + ' $</span></div>';
+                html += '<div class="summary-row"><strong>\uD83D\uDCCA \u0639\u062F\u062F \u0627\u0644\u0634\u062D\u0646\u0627\u062A \u0641\u064A \u0627\u0644\u0641\u062A\u0631\u0629:</strong><span>' + filteredLogs.length + '</span></div>';
+                html += '<div class="summary-row"><strong>\uD83D\uDCB0 \u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629 \u0627\u0644\u0643\u0644\u064A\u0629:</strong><span style="color:#b3b3b3;">' + (found.debt || 0).toFixed(2) + ' $</span></div>';
+            } else {
+                html += '<div class="summary-row"><strong>\uD83D\uDCB0 \u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629 \u0627\u0644\u0643\u0644\u064A\u0629:</strong><span>' + (found.debt || 0).toFixed(2) + ' $</span></div>';
+                html += '<div class="summary-row"><strong>\uD83D\uDCCA \u0625\u062C\u0645\u0627\u0644\u064A \u0627\u0644\u0634\u062D\u0646\u0627\u062A:</strong><span>' + (found.totalOrders || 0) + '</span></div>';
+            }
+            // WhatsApp share button
+            if (waLink) {
+                html += '<div style="text-align:center; margin:15px 0;">';
+                html += '<a href="' + waLink + '" target="_blank" style="display:inline-flex; align-items:center; gap:8px; padding:12px 20px; background:linear-gradient(135deg,#25D366,#128C7E); color:#fff; border-radius:12px; text-decoration:none; font-weight:700; font-size:14px; box-shadow:0 4px 15px rgba(37,211,102,0.3); transition:all 0.3s ease;">';
+                html += '\uD83D\uDCF1 \u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u0648\u0627\u062A\u0633\u0627\u0628 \u0645\u0639 \u0627\u0644\u0639\u0645\u064A\u0644';
+                html += '</a></div>';
             }
             if (filteredLogs.length > 0) {
-                html += '<h4 style="margin-top:15px;">📝 تفاصيل الشحنات:</h4>';
+                html += '<h4 style="margin-top:15px;">\uD83D\uDCDD \u062A\u0641\u0627\u0635\u064A\u0644 \u0627\u0644\u0634\u062D\u0646\u0627\u062A:</h4>';
                 html += '<div style="max-height:250px; overflow-y:auto;">';
                 html += '<table class="log-table" id="logsTable">';
-                html += '<thead><tr><th>#</th><th>التاريخ</th><th>المبلغ</th><th>الوجهة</th><th>الموظف</th><th>إجراء</th></tr></thead>';
+                html += '<thead><tr><th>#</th><th>\u0627\u0644\u062A\u0627\u0631\u064A\u062E</th><th>\u0627\u0644\u0645\u0628\u0644\u063A</th><th>\u0627\u0644\u0648\u062C\u0647\u0629</th><th>\u0627\u0644\u0645\u0648\u0638\u0641</th><th>\u0625\u062C\u0631\u0627\u0621</th></tr></thead>';
                 html += '<tbody>';
                 filteredLogs.forEach((log, index) => {
                     const logKey = log._key || '';
                     const amount = parseFloat(log.amount) || 0;
-                    html += '<tr><td>' + (index + 1) + '</td><td>' + log.time + '</td><td style="color:var(--primary-color); font-weight:bold;">' + log.amount + ' $</td><td>' + (log.destination === 'لنفسه' ? 'لنفسه' : (log.chargedId || 'للغير')) + '</td><td>' + log.staff + '</td><td>';
-                    if (logKey) html += '<button class="delete-log-btn" onclick="openDeleteConfirm(\'' + logKey + '\',' + amount + ',\'' + searchId + '\')" title="حذف الشحنة">🗑️ حذف</button>';
+                    html += '<tr><td>' + (index + 1) + '</td><td>' + log.time + '</td><td style="color:var(--primary-color); font-weight:bold;">' + log.amount + ' $</td><td>' + (log.destination === '\u0644\u0646\u0641\u0633\u0647' ? '\u0644\u0646\u0641\u0633\u0647' : (log.chargedId || '\u0644\u0644\u063A\u064A\u0631')) + '</td><td>' + log.staff + '</td><td>';
+                    if (logKey) html += '<button class="delete-log-btn" onclick="openDeleteConfirm(\'' + logKey + '\',' + amount + ',\'' + searchId + '\')" title="\u062D\u0630\u0641 \u0627\u0644\u0634\u062D\u0646\u0629">\uD83D\uDDD1\uFE0F \u062D\u0630\u0641</button>';
                     html += '</td></tr>';
                 });
                 html += '</tbody></table></div>';
-            } else if (hasDateFilter) html += '<div class="no-logs">لا توجد شحنات في الفترة المحددة</div>';
+            } else if (hasDateFilter) html += '<div class="no-logs">\u0644\u0627 \u062A\u0648\u062C\u062F \u0634\u062D\u0646\u0627\u062A \u0641\u064A \u0627\u0644\u0641\u062A\u0631\u0629 \u0627\u0644\u0645\u062D\u062F\u062F\u0629</div>';
             if (hasDateFilter) {
                 html += '<div class="download-section">';
                 html += '<button class="download-btn" onclick="downloadPeriodReport(\'' + found.name + '\',\'' + found.id + '\',\'' + (fromDateVal || '') + '\',\'' + (toDateVal || '') + '\',' + filteredDebt.toFixed(2) + ',' + filteredLogs.length + ')">';
-                html += '📥 تحميل تقرير الفترة (PDF)'; html += '</button></div>';
+                html += '\uD83D\uDCE5 \u062A\u062D\u0645\u064A\u0644 \u062A\u0642\u0631\u064A\u0631 \u0627\u0644\u0641\u062A\u0631\u0629 (PDF)'; html += '</button></div>';
             }
             resultBox.innerHTML = html;
         });
     }
 
-    function parseLogDate(dateStr) {
+function parseLogDate(dateStr) {
         if (!dateStr) return null;
         try {
             let d = new Date(dateStr);
@@ -3965,7 +4397,7 @@
     function downloadPeriodReport(clientName, clientId, fromDate, toDate, totalDebt, totalCount) {
         let reportHtml = '<div id="pdf-report" style="width:210mm;padding:15mm;background:#ffffff;direction:rtl;font-family:Arial,sans-serif;color:#000;box-sizing:border-box;">';
         reportHtml += '<div style="text-align:center;margin-bottom:15px;">';
-        reportHtml += '<h2 style="color:#cc0000;margin:0;font-size:22px;">ROKA Agency</h2>';
+        reportHtml += '<h2 style="color:#cc0000;margin:0;font-size:22px;">روكا Recharge Agency</h2>';
         reportHtml += '<h3 style="color:#333;margin:5px 0;font-size:16px;">تقرير المديونية</h3>';
         reportHtml += '<hr style="border:1px solid #cc0000;margin:10px 0;">'; reportHtml += '</div>';
         reportHtml += '<table style="width:100%;border-collapse:collapse;margin-bottom:15px;font-size:12px;color:#000;">';
@@ -4028,7 +4460,7 @@
         let totalAllDebts = 0, totalAllOrders = 0;
         let reportHtml = '<div id="pdf-report" style="width:210mm;padding:15mm;background:#ffffff;direction:rtl;font-family:Arial,sans-serif;color:#000;box-sizing:border-box;">';
         reportHtml += '<div style="text-align:center;margin-bottom:15px;">';
-        reportHtml += '<h2 style="color:#cc0000;margin:0;font-size:22px;">ROKA Agency</h2>';
+        reportHtml += '<h2 style="color:#cc0000;margin:0;font-size:22px;">روكا Recharge Agency</h2>';
         reportHtml += '<h3 style="color:#333;margin:5px 0;font-size:16px;">تقرير جميع المديونيات</h3>';
         reportHtml += '<p style="color:#666;font-size:12px;margin:5px 0;">تاريخ التقرير: ' + new Date().toLocaleDateString('en-US') + ' | عدد العملاء: ' + clientsDatabase.length + '</p>';
         reportHtml += '<hr style="border:1px solid #cc0000;margin:10px 0;">'; reportHtml += '</div>';
@@ -4092,9 +4524,10 @@
         event.preventDefault();
         const name = document.getElementById('newClientName').value.trim();
         const id = document.getElementById('newClientId').value.trim();
+        const whatsapp = document.getElementById('newClientWhatsapp').value.trim();
         const isExists = clientsDatabase.some(c => c.id === id);
         if (isExists) { alert("خطأ: هذا الـ ID مسجل بالفعل في المنظومة، لا يمكن تكرار نفس الـ ID!"); return; }
-        const clientPayload = { type: currentAddingType, name: name, id: id, debt: 0, totalOrders: 0 };
+        const clientPayload = { type: currentAddingType, name: name, id: id, whatsapp: whatsapp, debt: 0, totalOrders: 0 };
         db.ref('clients/' + id).set(clientPayload);
         sendToGoogleSheet("createTab", clientPayload);
         alert('تم الحفظ وإصدار أمر إنشاء ورقة عمل بالإكسل باسم: ' + name);
@@ -4115,10 +4548,13 @@
         const now = new Date();
         const formattedTime = now.toLocaleDateString('en-US') + ', ' + now.toLocaleTimeString('en-US');
         const clientRef = db.ref('clients/' + staticId);
+        let finalClientDebt = 0;
+        let finalUserDebt = 0;
         clientRef.once('value').then((snapshot) => {
             const data = snapshot.val();
             const newDebt = (data.debt || 0) + amount;
             const newOrders = (data.totalOrders || 0) + 1;
+            finalClientDebt = newDebt;
             return clientRef.update({ debt: newDebt, totalOrders: newOrders });
         }).then(() => {
             const report = { staff: currentLoggedStaff, clientName: clientName, clientId: staticId, destination: chargeDestination === 'self' ? 'لنفسه' : 'للغير', chargedId: finalChargedId, amount: amount, time: formattedTime, source: 'staff_manual' };
@@ -4129,14 +4565,31 @@
                 const userAccRef = db.ref('user_accounts/' + userAcc._key);
                 return userAccRef.once('value').then(uSnap => {
                     const uData = uSnap.val() || {};
-                    return userAccRef.update({ debt: (uData.debt || 0) + amount });
+                    const newUserDebt2 = (uData.debt || 0) + amount;
+                    finalUserDebt = newUserDebt2;
+                    return userAccRef.update({ debt: newUserDebt2 });
                 });
             }
         }).then(() => {
             sendToGoogleSheet("appendRow", { staff: currentLoggedStaff, clientName: clientName, clientId: staticId, destination: chargeDestination === 'self' ? 'لنفسه' : 'للغير', chargedId: finalChargedId, amount: amount, time: formattedTime });
-            const msg = '✅ *شحن جديد*\n\n👤 *العميل:* ' + clientName + '\n🆔 *ID:* ' + staticId + '\n💰 *المبلغ:* ' + amount + ' $\n🎯 *الوجهة:* ' + (chargeDestination === 'self' ? 'لنفسه' : 'للغير') + '\n👔 *الموظف:* ' + currentLoggedStaff + '\n⏰ ' + formattedTime;
-            sendTelegramToAllActiveBots(msg);
+            notifyManualShipment(clientName, staticId, amount, chargeDestination === 'self' ? 'لنفسه' : 'للغير', finalChargedId, currentLoggedStaff, formattedTime);
             alert('تم الشحن وتوثيق الحركة في ملف إكسل العميل المخصص!');
+            // إرسال إشعار واتساب للعميل بالمديونية الصحيحة بعد الشحن
+            const clientForWa = clientsDatabase.find(c => c.id === staticId);
+            const userAccForWa = userAccounts.find(u => u.id === staticId);
+            if (clientForWa && clientForWa.whatsapp) {
+                setTimeout(() => {
+                    if (confirm("📱 هل تريد إرسال إشعار واتساب للعميل؟")) {
+                        sendWhatsAppNotification(
+                            clientForWa.whatsapp,
+                            clientName,
+                            amount,
+                            userAccForWa ? (userAccForWa.balance || 0) : 0,
+                            finalUserDebt || finalClientDebt
+                        );
+                    }
+                }, 500);
+            }
             document.getElementById('chargeAmount').value = "";
             return deductStaffBalance(amount, clientName, staticId);
         }).then(() => {
@@ -4207,11 +4660,8 @@
                     const uData = uSnap.val() || {};
                     const currentUserDebt = parseFloat(uData.debt) || 0;
                     const newUserDebt = Math.max(0, currentUserDebt - pendingDeleteLogAmount);
-                    let newBalance = uData.balance || 0;
-                    if (logData && logData.userBalanceDeducted && logData.deductAmountFromUser > 0) {
-                        newBalance += logData.deductAmountFromUser;
-                    }
-                    return db.ref('user_accounts/' + userAcc._key).update({ debt: newUserDebt, balance: newBalance });
+                    // الرصيد ثابت للعرض - لا يتم تعديله
+                    return db.ref('user_accounts/' + userAcc._key).update({ debt: newUserDebt });
                 }));
             }
             if (logData && logData.requestKey) {
@@ -4260,6 +4710,8 @@
         if (userTxnOverlay) userTxnOverlay.addEventListener('click', function(e) { if (e.target === this) closeUserTxnModal(); });
         const partialPaymentOverlay = document.getElementById('partialPaymentModalOverlay');
         if (partialPaymentOverlay) partialPaymentOverlay.addEventListener('click', function(e) { if (e.target === this) closePartialPaymentModal(); });
+        const editWhatsappOverlay = document.getElementById('editWhatsappModalOverlay');
+        if (editWhatsappOverlay) editWhatsappOverlay.addEventListener('click', function(e) { if (e.target === this) closeEditWhatsappModal(); });
     });
 
     // ====== COLLAPSIBLE SECTIONS TOGGLE ======
@@ -4425,8 +4877,8 @@ function toggleA(id) {
 <div id="botWindow">
     <div id="botHeader">
         <button id="botCloseBtn" onclick="document.getElementById('botWindow').style.display='none'; document.getElementById('botToggle').style.display='flex';">✕</button>
-        <img src="https://i.postimg.cc/52q8SS5K/pngtree-cartoon-woman-with-headset-isolated-on-transparent-background-png-image-16563067.png" class="bot-avatar-header" alt="محسوبتك روكا" onerror="this.style.display='none'">
-        <span>محسوبتك روكا</span>
+        <img src="https://i.postimg.cc/gcfWLLzg/images.jpg" class="bot-avatar-header" alt=" مساعد روكا" onerror="this.style.display='none'">
+        <span> مساعد روكا</span>
     </div>
     <div id="botContent">
         <div class="botQ" onclick="toggleA('a1')">❓ كيف أسجل دخول كمستخدم؟</div>
@@ -4435,7 +4887,7 @@ function toggleA(id) {
             1. من الصفحة الرئيسية مباشرة<br>
             2. أدخل اسم المستخدم والباسورد<br>
             3. اضغط "تسجيل الدخول"<br><br>
-            💡 إذا نسيت الباسورد، تواصل مع الإدارة
+            💡 إذا نسيت الباسورد، تواصل مع ادارة روكا
         </div>
 
         <div class="botQ" onclick="toggleA('a2')">❓ كيف أطلب شحن؟</div>
@@ -4494,11 +4946,11 @@ function toggleA(id) {
         <div class="botQ" onclick="toggleA('a7')">❓ الدعم الفني</div>
         <div class="botA" id="a7">
             📞 <b>الدعم:</b><br><br>
-            • المطور: kareem<br>
-            • النظام: ROKA Agency<br>
+            • المطور: ✯͜͡𝑲𝑨𝑹𝑬𝑴✘<br>
+            • النظام: روكا Recharge Agency<br>
             • للمساعدة الفنية تواصل مع الإدارة<br><br>
             📱 <b>واتساب الدعم الفني:</b><br>
-            <a href="https://wa.me/201032024772" target="_blank" style="color:#25D366; font-weight:bold; text-decoration:none; font-size:14px;">+20 10 32024772</a><br><br>
+            <a href="https://api.whatsapp.com/send?phone=201200087007" target="_blank" style="color:#25D366; font-weight:bold; text-decoration:none; font-size:14px;">+20 12 00087007</a><br><br>
             💡 نصائح:<br>
             • احفظ باسوردك في مكان آمن<br>
             • لا تشارك بياناتك مع أحد<br>
@@ -4508,7 +4960,7 @@ function toggleA(id) {
 </div>
 
 <button id="botToggle" onclick="document.getElementById('botWindow').style.display='block'; this.style.display='none';">
-    <img src="https://i.postimg.cc/52q8SS5K/pngtree-cartoon-woman-with-headset-isolated-on-transparent-background-png-image-16563067.png" class="bot-avatar" alt="محسوبتك روكا" onerror="this.innerHTML='<span style=font-size:32px;>🤖</span>'">
+    <img src="https://i.postimg.cc/gcfWLLzg/images.jpg" class="bot-avatar" alt="محسوبك محسن" onerror="this.innerHTML='<span style=font-size:32px;>🤖</span>'">
 </button>
 
 <!-- Theme Toggle Button -->
