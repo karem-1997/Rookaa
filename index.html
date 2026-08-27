@@ -4294,7 +4294,7 @@ function notifyRequestApproved(requestData, staffName) {
 
             // Build WhatsApp message
             const nowStr = new Date().toLocaleString('ar-EG');
-            let waMsg = '*\uD83D\uDCCB \u0641\u062D\u0635 \u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629 - \u0648\u0643\u0627\u0644\u0629 \u0627\u0644\u0645\u0644\u0648\u0643 \uD83D\uDC51*\n\n';
+            let waMsg = '*\uD83D\uDCCB \u0641\u062D\u0635 \u0627\u0644\u0645\u062F\u064A\u0648\u0646\u064A\u0629 - \u0648\u0643\u0627\u0644\u0629 \u0631\u0648\u0643\u0627 \uD83D\uDC51*\n\n';
             waMsg += '\uD83D\uDC64 *\u0627\u0644\u0639\u0645\u064A\u0644:* ' + found.name + '\n';
             waMsg += '\uD83C\uDD94 *ID:* ' + found.id + '\n';
             if (found.whatsapp) waMsg += '\uD83D\uDCF1 *\u0648\u0627\u062A\u0633\u0627\u0628:* ' + found.whatsapp + '\n';
@@ -4311,7 +4311,7 @@ function notifyRequestApproved(requestData, staffName) {
                 waMsg += '\uD83D\uDCCA *\u0639\u062F\u062F \u0627\u0644\u0634\u062D\u0646\u0627\u062A \u0641\u064A \u0627\u0644\u0641\u062A\u0631\u0629:* ' + filteredLogs.length + '\n';
             }
             waMsg += '\n\u23F0 *\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0641\u062D\u0635:* ' + nowStr + '\n';
-            waMsg += '\n\uD83D\uDE4F \u0634\u0643\u0631\u0627\u064B \u0644\u062B\u0642\u062A\u0643\u0645 \u0628\u0640 \u0648\u0643\u0627\u0644\u0629 \u0627\u0644\u0645\u0644\u0648\u0643 \uD83D\uDC51';
+            waMsg += '\n\uD83D\uDE4F \u0634\u0643\u0631\u0627\u064B \u0644\u062B\u0642\u062A\u0643\u0645 \u0628\u0640 \u0648\u0643\u0627\u0644\u0629 \u0631\u0648\u0643\u0627 \uD83D\uDC51';
             const waPhone = found.whatsapp || (userAccLookup && userAccLookup.whatsapp ? userAccLookup.whatsapp : '');
             const waLink = waPhone ? 'https://api.whatsapp.com/send?phone=' + waPhone + '&text=' + encodeURIComponent(waMsg) : '';
 
